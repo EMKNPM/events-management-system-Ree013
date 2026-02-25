@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Concerts6.Models.Registration>
+
+@{
+    ViewData["Title"] = "Registrations";
+}
+
+<h1>Registrations</h1>
+
+<p>
+    <a asp-controller="Registrations" asp-action="Create" class="btn btn-danger">Create New</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.Surname)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th>@Html.DisplayNameFor(model => model.PhoneNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.Event)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Surname)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>@Html.DisplayFor(modelItem => item.PhoneNumber)</td>
+                <!-- Null-safe Event Name -->
+                <td>@(item.Event != null ? item.Event.EventName : "")</td>
+                <td>
+                    <a asp-controller="Registrations" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Edit</a>
+                    <a asp-controller="Registrations" asp-action="Details" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Details</a>
+                    <a asp-controller="Registrations" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

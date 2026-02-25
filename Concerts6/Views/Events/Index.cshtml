@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Concerts6.Models.Events>
+
+@{
+    ViewData["Title"] = "Events";
+}
+
+<h1>Events</h1>
+<form asp-controller="Events" asp-action="Index" method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="searchString"
+               class="form-control"
+               placeholder="Search " />
+        <button type="submit" class="btn btn-danger">Search</button>
+        <a asp-action="Index" class="btn btn-secondary">Reset</a>
+    </div>
+</form>
+<p>
+    <a asp-controller="Events" asp-action="Create" class="btn btn-danger">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EventName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventDateTime)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.EventName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EventDateTime)
+            </td>
+            <td>
+                    <a asp-controller="Events" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Edit</a>
+                    <a asp-controller="Events" asp-action="Details" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Details</a>
+                    <a asp-controller="Events" asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
